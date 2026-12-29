@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asesoris Yundami Cianjur - Katalog Aksesoris Handmade</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-mark">Y</div>
+                <span class="logo-text">Yundami<span class="logo-accent">Gallery</span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Beranda</a></li>
+                <li><a href="#katalog">Katalog</a></li>
+                <li><a href="#tentang">Tentang</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+                <li><a href="admin.html" class="nav-admin">Admin</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <p class="hero-tag">Handmade dengan Cinta dari Cianjur</p>
+                <h1 class="hero-title">Aksesori Cantik<br>Untuk Setiap Momen</h1>
+                <p class="hero-desc">Koleksi bros rajut, gelang, jepit rambut, bantal jarum, dan aksesori handmade lainnya. Setiap piece dibuat dengan detail dan ketelitian.</p>
+                <div class="hero-buttons">
+                    <a href="#katalog" class="btn btn-primary">Lihat Katalog</a>
+                    <a href="https://wa.me/6285624415111" target="_blank" class="btn btn-outline">Hubungi Kami</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card-stack">
+                    <div class="hero-card hc-1"></div>
+                    <div class="hero-card hc-2"></div>
+                    <div class="hero-card hc-3"></div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span>Scroll ke bawah</span>
+            <div class="scroll-indicator"></div>
+        </div>
+    </section>
+
+    <!-- BANNER SECTION -->
+    <section class="banner-section" id="bannerSection">
+        <div class="banner-slider" id="bannerSlider">
+            <!-- Banner items akan di-render oleh JS -->
+        </div>
+        <button class="banner-nav banner-prev" id="bannerPrev">&lt;</button>
+        <button class="banner-nav banner-next" id="bannerNext">&gt;</button>
+        <div class="banner-dots" id="bannerDots"></div>
+    </section>
+
+    <!-- KATALOG SECTION -->
+    <section class="catalog-section" id="katalog">
+        <div class="section-header">
+            <h2>Katalog Produk</h2>
+            <p>Temukan aksesori handmade favoritmu</p>
+        </div>
+
+        <!-- FILTER BAR -->
+        <div class="filter-bar">
+            <div class="filter-group">
+                <label>Kategori</label>
+                <select id="filterCategory" class="filter-select">
+                    <option value="all">Semua Kategori</option>
+                    <option value="bros">Bros</option>
+                    <option value="gelang">Gelang</option>
+                    <option value="jepit">Jepit Rambut</option>
+                    <option value="pincushion">Bantal Jarum</option>
+                    <option value="gantungan">Gantungan Kunci</option>
+                    <option value="kalung">Kalung</option>
+                    <option value="lainnya">Lainnya</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Harga</label>
+                <select id="filterPrice" class="filter-select">
+                    <option value="all">Semua Harga</option>
+                    <option value="0-10000">Di bawah Rp 10.000</option>
+                    <option value="10000-25000">Rp 10.000 - Rp 25.000</option>
+                    <option value="25000-50000">Rp 25.000 - Rp 50.000</option>
+                    <option value="50000-999999">Di atas Rp 50.000</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Urutkan</label>
+                <select id="filterSort" class="filter-select">
+                    <option value="newest">Terbaru</option>
+                    <option value="price-low">Harga Terendah</option>
+                    <option value="price-high">Harga Tertinggi</option>
+                    <option value="name">Nama A-Z</option>
+                </select>
+            </div>
+            <div class="filter-group filter-search">
+                <input type="text" id="searchInput" placeholder="Cari produk..." class="filter-input">
+            </div>
+        </div>
+
+        <!-- PRODUCT GRID -->
+        <div class="product-grid" id="productGrid">
+            <!-- Products akan di-render oleh JS -->
+        </div>
+
+        <!-- EMPTY STATE -->
+        <div class="empty-state" id="emptyState" style="display:none;">
+            <div class="empty-icon">
+                <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                    <circle cx="40" cy="40" r="38" stroke="#FFB74D" stroke-width="3" stroke-dasharray="8 4"/>
+                    <path d="M30 35h20M30 45h12" stroke="#FFB74D" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <h3>Produk tidak ditemukan</h3>
+            <p>Coba ubah filter atau kata kunci pencarian</p>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="tentang">
+        <div class="about-grid">
+            <div class="about-content">
+                <h2>Tentang Yundami Gallery</h2>
+                <p>Asesoris Yundami adalah pengrajin aksesori handmade asal Cianjur yang berdiri dengan komitmen menghadirkan produk berkualitas dengan harga terjangkau. Setiap produk dibuat dengan tangan, menggunakan bahan pilihan dan teknik rajut yang presisi.</p>
+                <p>Kami menyediakan berbagai koleksi mulai dari bros rajut, gelang, jepit rambut, bantal jarum (pincushion), gantungan kunci, dan berbagai aksesori cantik lainnya. Semua produk menggunakan foto asli tanpa tipu-tipu.</p>
+                <div class="about-features">
+                    <div class="feature-item">
+                        <div class="feature-icon fi-1">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Handmade Original</h4>
+                            <p>Setiap piece dibuat tangan dengan detail</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon fi-2">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Dibuat dengan Cinta</h4>
+                            <p>Passion dan ketelitian di setiap produk</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon fi-3">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Berbasis di Cianjur</h4>
+                            <p>Melayani pengiriman ke seluruh Indonesia</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-visual">
+                <div class="about-img-wrapper">
+                    <div class="about-deco deco-1"></div>
+                    <div class="about-deco deco-2"></div>
+                    <div class="about-img-placeholder">
+                        <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+                            <rect x="20" y="30" width="80" height="60" rx="4" stroke="#FF7043" stroke-width="2"/>
+                            <circle cx="45" cy="52" r="8" stroke="#FFB74D" stroke-width="2"/>
+                            <path d="M20 75l25-20 20 15 15-12 20 17" stroke="#4CAF50" stroke-width="2"/>
+                        </svg>
+                        <p>Foto Workshop</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section" id="kontak">
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h2>Hubungi Kami</h2>
+                <p>Ingin bertanya atau memesan produk? Jangan ragu untuk menghubungi kami!</p>
+                <div class="contact-items">
+                    <div class="contact-item">
+                        <div class="ci-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Alamat</h4>
+                            <p>BTN Gunteng, Jl. Abimanyu 2 Blok AF No 2, Cianjur</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="ci-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>WhatsApp</h4>
+                            <p>0856-2441-5111</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="ci-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Instagram</h4>
+                            <p>@yundami_gallery</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-cta">
+                <div class="cta-card">
+                    <h3>Pesan Sekarang</h3>
+                    <p>Klik tombol di bawah untuk langsung terhubung ke WhatsApp kami</p>
+                    <a href="https://wa.me/6285624415111?text=Halo%20Yundami%20Gallery%2C%20saya%20tertarik%20dengan%20produk%20aksesori%20Anda" target="_blank" class="btn btn-wa">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.365.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                        </svg>
+                        Chat via WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <div class="logo-mark">Y</div>
+                    <span class="logo-text">Yundami<span class="logo-accent">Gallery</span></span>
+                </div>
+                <p>Aksesori handmade berkualitas dari Cianjur untuk seluruh Indonesia.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navigasi</h4>
+                <ul>
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#katalog">Katalog</a></li>
+                    <li><a href="#tentang">Tentang</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Kategori</h4>
+                <ul>
+                    <li><a href="#" data-cat="bros">Bros</a></li>
+                    <li><a href="#" data-cat="gelang">Gelang</a></li>
+                    <li><a href="#" data-cat="pincushion">Bantal Jarum</a></li>
+                    <li><a href="#" data-cat="gantungan">Gantungan Kunci</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Asesoris Yundami Cianjur. Semua hak dilindungi.</p>
+        </div>
+    </footer>
+
+    <!-- FLOATING WA BUTTON -->
+    <a href="https://wa.me/6285624415111" target="_blank" class="floating-wa" id="floatingWa">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.365.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
+
+    <!-- PRODUCT MODAL -->
+    <div class="modal" id="productModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-body" id="modalBody">
+                <!-- Content diisi oleh JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- DEMO MODE NOTICE -->
+    <div class="demo-notice" id="demoNotice">
+        <div class="demo-notice-content">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>
+            </svg>
+            <span>Mode Demo - Data contoh, belum terhubung ke server</span>
+            <button id="dismissDemo">&times;</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
